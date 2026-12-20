@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+  <title>松林打字</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 11 18h5L8 28h10v6h4v-6h10l-8-10h5Z" fill="currentColor"/></svg>
+      <div><h1>松林打字</h1><span class="subtitle">拼音与键盘练习</span></div>
+    </div>
+    <button id="restart" class="restart" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>重新开始</button>
+  </header>
+  <main class="forest">
+    <div class="workspace">
+      <div class="lesson-controls">
+        <nav class="modes languages" aria-label="练习语言">
+          <button type="button" data-language="zh">中文</button>
+          <button type="button" data-language="en">英文</button>
+        </nav>
+        <nav class="modes" aria-label="练习范围">
+          <button type="button" data-mode="pinyin">拼音词语</button>
+          <button type="button" data-mode="hanzi">中文输入</button>
+          <button type="button" data-mode="letters" hidden>26 个字母</button>
+          <button type="button" data-mode="basic" hidden>字母与符号</button>
+          <button type="button" data-mode="full" hidden>全键盘</button>
+        </nav>
+      </div>
+      <div class="clearing">
+        <section class="practice" tabindex="-1" aria-label="打字练习">
+          <div class="practice-top"><span id="lesson-name"></span><span id="progress-text"></span></div>
+          <div id="progress" class="progress" role="progressbar" aria-label="本轮进度"><div id="progress-fill"></div></div>
+          <div class="practice-body">
+            <div class="prompt">
+              <h2 id="prompt-title"></h2>
+              <div id="sequence" class="sequence" aria-label="练习内容"></div>
+              <input id="hanzi-input" aria-label="输入题目中的汉字" placeholder="在这里输入汉字" autocomplete="off" spellcheck="false" hidden>
+              <div id="instruction"></div>
+              <button id="next" type="button" hidden>开始下一轮</button>
+            </div>
+            <div class="finger-guide" aria-label="指法提示">
+              <div class="hands" aria-hidden="true">
+                <div class="hand" data-hand="left"><span>左手</span></div>
+                <div class="hand" data-hand="right"><span>右手</span></div>
+              </div>
+              <div id="finger-tip" class="finger-tip"></div>
+            </div>
+          </div>
+        </section>
+        <aside class="coach" aria-label="勒勒教练">
+          <div class="speech" role="status"><strong>勒勒</strong><span id="tip">看准亮起来的键，慢慢来！</span></div>
+          <img src="assets/boy.webp" alt="戴着黄色围巾的勒勒" draggable="false">
+        </aside>
+      </div>
+      <section class="board" aria-label="屏幕键盘">
+        <div class="board-top">
+          <h2>屏幕键盘</h2>
+          <div class="legend"><span><i></i>目标键</span><span><i></i>按错的键</span></div>
+        </div>
+        <div id="keyboard" class="keyboard"></div>
+      </section>
+      <footer class="status">
+        <span class="status-note">使用电脑键盘开始练习</span>
+        <div class="stats"><span>正确率 <b id="accuracy">—</b></span><span>错按 <b id="errors">0</b></span></div>
+      </footer>
+    </div>
+  </main>
+  <template id="hand-shape">
+    <svg viewBox="9 3 83 99" focusable="false">
+      <path class="hand-outline" d="M32 98V89C23 81 14 68 14 57V35a6 6 0 0 1 12 0v18h2V20a6.5 6.5 0 0 1 13 0v28h1V12a6.5 6.5 0 0 1 13 0v36h1V21a6.5 6.5 0 0 1 13 0v44q0 16-7 25v8z"/>
+      <path class="finger" data-digit="little" d="M20 35v19"/>
+      <path class="finger" data-digit="ring" d="M34.5 20v31"/>
+      <path class="finger" data-digit="middle" d="M48.5 12v36"/>
+      <path class="finger" data-digit="index" d="M62.5 21v28"/>
+    </svg>
+  </template>
+  <template id="hand-motion">
+    <svg class="hand-motion" aria-hidden="true" focusable="false" hidden>
+      <g class="moving-hand">
+        <path class="moving-palm" d="M-25-6Q-15-12 2-11Q17-12 24-5Q28 1 29 11Q30 23 21 31L18 36Q1 40-17 36L-18 31Q-28 24-29 11Q-30 1-25-6Z"/>
+      </g>
+    </svg>
+  </template>
+</body>
+</html>
